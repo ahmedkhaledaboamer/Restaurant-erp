@@ -1,0 +1,122 @@
+@import './theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings:
+      'cv11' 1,
+      'ss01' 1;
+    min-height: 100dvh;
+  }
+
+  /* Tables are the containing block of their sr-only labels, so those stay inside the
+     table's horizontal scroller instead of widening the page on phones */
+  table {
+    position: relative;
+  }
+
+  :root[lang='ar'] body {
+    font-feature-settings: normal;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none;
+  }
+
+  /* Thin, theme-aware scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  /* Native time/date pickers follow the theme */
+  .dark input[type='time'],
+  .dark input[type='date'] {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  /* Dark mode: violet text uses a lighter step than violet fills (contrast on near-black) */
+  .dark .text-primary {
+    color: hsl(var(--primary-text));
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Keep LTR content (emails, phones, IDs, IPs) readable inside RTL layouts */
+  .ltr-content {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  :root[dir='rtl'] .ltr-content {
+    text-align: right;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Long lists off screen skip layout & paint until scrolled near (cheap virtualization) */
+  .content-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

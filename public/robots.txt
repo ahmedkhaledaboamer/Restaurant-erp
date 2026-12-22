@@ -1,0 +1,3 @@
+# The storefront (menu, item pages) is public. Staff screens need a sign-in and send crawlers to /login.
+User-agent: *
+Allow: /
