@@ -1,5 +1,6 @@
 import { network } from '@/lib/network'
-import { API_BASE_URL } from './config'
+import { API_BASE_URL, USE_MOCKS } from './config'
+import { reactivateMockWorker } from './mock-worker'
 import type { ApiErrorBody } from './types'
 
 export class ApiError extends Error {
@@ -74,17 +75,26 @@ async function request<T>(method: Method, path: string, options: RequestOptions 
   if (!isPublic && !network.isOnline())
     throw new ApiError(0, { code: 'NETWORK_ERROR', message: 'You are offline' })
 
-  let response: Response
-  try {
-    response = await fetch(url, {
-      method,
-      headers,
-      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-      signal: options.signal,
-    })
-  } catch (error) {
-    if ((error as Error).name === 'AbortError') throw error
-    throw new ApiError(0, { code: 'NETWORK_ERROR', message: 'Network error' })
+  const body = options.body !== undefined ? JSON.stringify(options.body) : undefined
+  const send = async () => {
+    try {
+      return await fetch(url, { method, headers, body, signal: options.signal })
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') throw error
+      throw new ApiError(0, { code: 'NETWORK_ERROR', message: 'Network error' })
+    }
+  }
+
+  let response = await send()
+  // Mock errors are always JSON. A bare error means the mock worker let the request through
+  // after Chrome restarted it (see mock-worker.ts): announce the tab again and retry once.
+  if (
+    USE_MOCKS &&
+    !response.ok &&
+    !response.headers.get('content-type')?.includes('json') &&
+    (await reactivateMockWorker())
+  ) {
+    response = await send()
   }
 
   if (response.status === 204) return undefined as T

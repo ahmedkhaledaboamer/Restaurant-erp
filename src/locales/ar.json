@@ -96,6 +96,8 @@
     "switchBranch": "تبديل الفرع",
     "switchLanguage": "التبديل إلى {{language}}",
     "theme": "المظهر",
+    "viewMenu": "منيو العملاء",
+    "viewMenuHint": "افتح منيو العملاء في تبويب جديد",
     "userMenu": "قائمة الحساب",
     "profile": "ملفي الشخصي",
     "preferences": "التفضيلات",

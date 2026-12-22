@@ -1,5 +1,12 @@
-import { useNavigate } from '@tanstack/react-router'
-import { Lock, LogOut, SlidersHorizontal, UserRound } from 'lucide-react'
+import { Link, useNavigate } from '@tanstack/react-router'
+import {
+  ExternalLink,
+  Lock,
+  LogOut,
+  SlidersHorizontal,
+  UserRound,
+  UtensilsCrossed,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppSelector } from '@/app/hooks'
 import { UserAvatar } from '@/components/shared/user-avatar'
@@ -67,6 +74,14 @@ export function UserMenu() {
             <DropdownMenuShortcut>⇧⌘L</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/menu" target="_blank" rel="noopener">
+            <UtensilsCrossed />
+            {t('topbar.viewMenu')}
+            <ExternalLink className="ms-auto size-3.5 text-muted-foreground rtl:-scale-x-100" />
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem destructive onSelect={() => logout.mutate()}>
           <LogOut className="rtl:-scale-x-100" />

@@ -1,9 +1,11 @@
-import { Menu, Search } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ExternalLink, Menu, Search, UtensilsCrossed } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Separator } from '@/components/ui/separator'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import { BranchSwitcher } from './branch-switcher'
 import { CommandPalette } from './command-palette'
 import { NotificationsMenu } from './notifications-menu'
@@ -59,6 +61,22 @@ export function Topbar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
       </button>
 
       <div className="ms-auto flex items-center gap-0.5 sm:gap-1">
+        {/* The public storefront, so staff can check it or show it to a customer.
+            Phones have no room in the bar: there it lives in the account menu. */}
+        <SimpleTooltip label={t('topbar.viewMenuHint')}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="hidden h-9 gap-1.5 px-3 sm:inline-flex"
+            asChild
+          >
+            <Link to="/menu" target="_blank" rel="noopener">
+              <UtensilsCrossed className="text-primary" />
+              <span className="sr-only md:not-sr-only">{t('topbar.viewMenu')}</span>
+              <ExternalLink className="hidden size-3.5 text-muted-foreground md:block rtl:-scale-x-100" />
+            </Link>
+          </Button>
+        </SimpleTooltip>
         <Button
           variant="ghost"
           size="icon"

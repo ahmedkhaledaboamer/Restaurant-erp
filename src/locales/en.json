@@ -96,6 +96,8 @@
     "switchBranch": "Switch branch",
     "switchLanguage": "Switch to {{language}}",
     "theme": "Theme",
+    "viewMenu": "Customer menu",
+    "viewMenuHint": "Open the customer menu in a new tab",
     "userMenu": "Account menu",
     "profile": "My profile",
     "preferences": "Preferences",

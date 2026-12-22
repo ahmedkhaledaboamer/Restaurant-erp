@@ -160,7 +160,7 @@ Tokens are `tableToken(branchCode, number)` in `src/mocks/seed/storefront.ts`, s
 
 `public/manifest.webmanifest` makes the storefront installable (start URL `/menu`). `index.html` carries Open Graph and Twitter tags with `public/og-image.jpg`. Social apps need absolute image URLs, so set `VITE_SITE_URL` to the public origin before a production build (see `.env.example`).
 
-Menu photos live in `public/media/menu` (from Unsplash, under the Unsplash License).
+Menu photos live in `public/media/menu` (from Unsplash, under the Unsplash License). The login page photo lives in `public/media/auth` (also from Unsplash). Only large screens download it.
 
 ### Unit tests
 
